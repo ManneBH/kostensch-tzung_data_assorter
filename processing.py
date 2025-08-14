@@ -73,7 +73,7 @@ def prepare_dataframe(df_raw: pd.DataFrame, df_template: pd.DataFrame):
     return df_new_raw.fillna(""), df_template.fillna("")
 
 
-def run_processing_openpyxl(template_path: str, raw_path: str, sheet_name: str):
+def run_processing(template_path: str, raw_path: str):
     """Hovedfunktion der erstatter xlwings-versionen med openpyxl."""
     wb = load_workbook(template_path)
     ws = wb[sheet_name]
@@ -115,3 +115,4 @@ def run_processing_openpyxl(template_path: str, raw_path: str, sheet_name: str):
 
     wb.save(template_path)
     wb.close()
+
